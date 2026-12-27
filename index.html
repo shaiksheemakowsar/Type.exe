@@ -1,0 +1,1107 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Type.exe | Typing Academy</title>
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&family=Orbitron:wght@400;500;600;700&family=Fira+Code:wght@400;500;600&display=swap');
+
+:root {
+    --bg: #08080d;
+    --panel: #101019;
+    --panel2: #171724;
+    --purple: #9b5cff;
+    --pink: #ff4fd8;
+    --cyan: #45e6ff;
+    --green: #6cff9b;
+    --red: #ff5370;
+    --text: #f3efff;
+    --muted: #77758e;
+    --border: #282638;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'Space Grotesk', sans-serif;
+    min-height: 100vh;
+}
+
+body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    background:
+        radial-gradient(circle at 15% 15%, #6f28ff14, transparent 30%),
+        radial-gradient(circle at 85% 70%, #ff24c410, transparent 30%);
+    pointer-events: none;
+    z-index: -1;
+}
+
+header {
+    height: 75px;
+    border-bottom: 1px solid var(--border);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0 7%;
+}
+
+.logo {
+    font-family: 'Orbitron', monospace;
+    font-size: 22px;
+    font-weight: 700;
+    letter-spacing: 2px;
+}
+
+.logo span {
+    color: var(--pink);
+}
+
+.status {
+    font-family: 'JetBrains Mono', monospace;
+    color: var(--green);
+    font-size: 12px;
+}
+
+.status::before {
+    content: "● ";
+}
+
+nav {
+    display: flex;
+    justify-content: center;
+    gap: 10px;
+    padding: 25px 15px;
+    flex-wrap: wrap;
+}
+
+.nav-btn {
+    background: transparent;
+    border: 1px solid transparent;
+    color: var(--muted);
+    padding: 11px 22px;
+    border-radius: 9px;
+    cursor: pointer;
+    font-family: inherit;
+    font-size: 14px;
+    transition: 0.25s;
+}
+
+.nav-btn:hover {
+    color: white;
+    background: var(--panel2);
+}
+
+.nav-btn.active {
+    background: #9b5cff1b;
+    border-color: #9b5cff70;
+    color: var(--purple);
+}
+
+main {
+    max-width: 1050px;
+    margin: auto;
+    padding: 20px 25px 70px;
+}
+
+.page {
+    display: none;
+    animation: fadeIn 0.35s ease;
+}
+
+.page.active {
+    display: block;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(8px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+.hero {
+    text-align: center;
+    padding: 50px 10px 35px;
+}
+
+.eyebrow {
+    font-family: 'JetBrains Mono', monospace;
+    color: var(--pink);
+    font-size: 12px;
+    letter-spacing: 3px;
+    margin-bottom: 18px;
+}
+
+h1 {
+    font-size: clamp(32px, 5vw, 56px);
+    line-height: 1.15;
+    margin-bottom: 15px;
+}
+
+.gradient {
+    background: linear-gradient(90deg, var(--purple), var(--pink));
+    -webkit-background-clip: text;
+    color: transparent;
+}
+
+.subtitle {
+    color: var(--muted);
+    font-size: 15px;
+    line-height: 1.7;
+}
+
+.panel {
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 25px;
+}
+
+.section-title {
+    font-size: 19px;
+    margin-bottom: 8px;
+}
+
+.section-desc {
+    color: var(--muted);
+    font-size: 13px;
+    margin-bottom: 25px;
+}
+
+.lesson-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+    gap: 14px;
+}
+
+.lesson-card {
+    background: var(--panel2);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 20px;
+    cursor: pointer;
+    transition: 0.25s;
+}
+
+.lesson-card:hover {
+    border-color: var(--purple);
+    transform: translateY(-3px);
+}
+
+.lesson-card.selected {
+    border-color: var(--pink);
+    background: #ff4fd80a;
+}
+
+.lesson-card.locked {
+    opacity: 0.45;
+    cursor: not-allowed;
+}
+
+.lesson-number {
+    font-family: 'JetBrains Mono', monospace;
+    color: var(--pink);
+    font-size: 12px;
+    margin-bottom: 12px;
+}
+
+.lesson-card h3 {
+    font-size: 16px;
+    margin-bottom: 8px;
+}
+
+.lesson-card p {
+    font-size: 12px;
+    color: var(--muted);
+    line-height: 1.6;
+}
+
+.lesson-card .lesson-status {
+    display: block;
+    margin-top: 15px;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    color: var(--cyan);
+}
+
+.practice-panel {
+    margin-top: 20px;
+}
+
+.practice-top {
+    display: flex;
+    justify-content: space-between;
+    gap: 15px;
+    align-items: center;
+    flex-wrap: wrap;
+    margin-bottom: 25px;
+}
+
+.level-label {
+    color: var(--pink);
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 12px;
+}
+
+#lessonTitle {
+    font-size: 23px;
+    margin-top: 8px;
+}
+
+.font-label {
+    color: var(--muted);
+    font-size: 11px;
+    font-family: 'JetBrains Mono', monospace;
+}
+
+.progress-track {
+    height: 5px;
+    background: #252333;
+    border-radius: 10px;
+    overflow: hidden;
+    margin-bottom: 25px;
+}
+
+.progress-fill {
+    height: 100%;
+    width: 0%;
+    background: linear-gradient(90deg, var(--purple), var(--pink));
+    transition: width 0.2s;
+}
+
+.typing-display {
+    background: #090910;
+    border: 1px solid #302b43;
+    border-radius: 12px;
+    padding: 30px;
+    min-height: 145px;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: clamp(17px, 2.3vw, 24px);
+    line-height: 2;
+    letter-spacing: 1px;
+    word-break: break-word;
+}
+
+.typing-display .correct {
+    color: var(--green);
+}
+
+.typing-display .incorrect {
+    color: var(--red);
+    background: #ff537025;
+    border-radius: 3px;
+}
+
+.typing-display .current {
+    border-bottom: 2px solid var(--pink);
+    animation: blink 1s infinite;
+}
+
+.typing-display .pending {
+    color: #5e5b72;
+}
+
+@keyframes blink {
+    50% { border-color: transparent; }
+}
+
+.typing-input {
+    position: absolute;
+    opacity: 0;
+    pointer-events: none;
+}
+
+.practice-hint {
+    color: var(--muted);
+    text-align: center;
+    font-size: 12px;
+    margin-top: 18px;
+}
+
+.practice-hint span {
+    color: var(--cyan);
+}
+
+.stats-row {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 12px;
+    margin-top: 20px;
+}
+
+.stat-box {
+    background: var(--panel2);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    text-align: center;
+    padding: 18px 10px;
+}
+
+.stat-value {
+    font-family: 'Orbitron', monospace;
+    color: var(--purple);
+    font-size: 24px;
+    margin-bottom: 8px;
+}
+
+.stat-label {
+    color: var(--muted);
+    font-size: 11px;
+    letter-spacing: 1px;
+}
+
+.completion {
+    display: none;
+    margin-top: 20px;
+    text-align: center;
+    background: #6cff9b0c;
+    border: 1px solid #6cff9b40;
+    border-radius: 12px;
+    padding: 25px;
+    animation: fadeIn 0.4s ease;
+}
+
+.completion.show {
+    display: block;
+}
+
+.completion h2 {
+    color: var(--green);
+    margin-bottom: 10px;
+}
+
+.completion p {
+    color: var(--muted);
+    font-size: 14px;
+    line-height: 1.7;
+}
+
+.test-options {
+    display: flex;
+    gap: 10px;
+    justify-content: center;
+    margin: 25px 0;
+    flex-wrap: wrap;
+}
+
+.option-btn {
+    background: var(--panel2);
+    color: var(--muted);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 10px 18px;
+    cursor: pointer;
+    font-family: 'JetBrains Mono', monospace;
+}
+
+.option-btn.active {
+    color: var(--pink);
+    border-color: var(--pink);
+}
+
+.test-text {
+    font-family: 'Fira Code', monospace;
+}
+
+.dashboard-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 15px;
+    margin-top: 25px;
+}
+
+.dashboard-card {
+    background: var(--panel);
+    border: 1px solid var(--border);
+    padding: 25px;
+    border-radius: 14px;
+}
+
+.dashboard-card .big {
+    font-family: 'Orbitron', monospace;
+    color: var(--pink);
+    font-size: 30px;
+    margin: 15px 0;
+}
+
+.dashboard-card p {
+    color: var(--muted);
+    font-size: 13px;
+}
+
+.reset-btn {
+    background: transparent;
+    color: var(--red);
+    border: 1px solid #ff537040;
+    border-radius: 8px;
+    padding: 10px 16px;
+    cursor: pointer;
+    margin-top: 30px;
+}
+
+footer {
+    text-align: center;
+    color: #55536b;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    padding: 30px 15px;
+    border-top: 1px solid var(--border);
+}
+
+@media (max-width: 600px) {
+    header { padding: 0 5%; }
+    main { padding: 10px 15px 50px; }
+    .hero { padding-top: 35px; }
+    .panel { padding: 18px; }
+    .typing-display { padding: 20px; }
+    .stats-row { gap: 7px; }
+    .stat-value { font-size: 19px; }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <div class="logo">TYPE<span>.exe</span></div>
+    <div class="status">SYSTEM ONLINE</div>
+</header>
+
+<nav>
+    <button class="nav-btn active" data-page="home">Home</button>
+    <button class="nav-btn" data-page="learn">Learn</button>
+    <button class="nav-btn" data-page="test">Speed Test</button>
+    <button class="nav-btn" data-page="progress">Progress</button>
+</nav>
+
+<main>
+
+<!-- HOME -->
+<section class="page active" id="home">
+    <div class="hero">
+        <div class="eyebrow">[ YOUR TYPING JOURNEY STARTS HERE ]</div>
+        <h1>Become a <span class="gradient">Keyboard Wizard.</span></h1>
+        <p class="subtitle">
+            Learn to type from zero.<br>
+            Build speed, accuracy, and confidence.
+        </p>
+    </div>
+
+    <div class="panel">
+        <h2 class="section-title">Your Training Console</h2>
+        <p class="section-desc">Your typing journey, one key at a time.</p>
+
+        <div class="dashboard-grid">
+            <div class="dashboard-card">
+                <p>LESSONS COMPLETED</p>
+                <div class="big" id="homeLessons">0 / 8</div>
+                <p>Keep unlocking new levels.</p>
+            </div>
+            <div class="dashboard-card">
+                <p>BEST SPEED</p>
+                <div class="big" id="homeWpm">0 WPM</div>
+                <p>Your personal typing record.</p>
+            </div>
+            <div class="dashboard-card">
+                <p>AVERAGE ACCURACY</p>
+                <div class="big" id="homeAccuracy">0%</div>
+                <p>Precision is power.</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- LEARN -->
+<section class="page" id="learn">
+    <div class="hero">
+        <div class="eyebrow">[ TRAINING MODE ]</div>
+        <h1>Learn to <span class="gradient">Type.</span></h1>
+        <p class="subtitle">Start with the basics. Progress at your own pace.</p>
+    </div>
+
+    <div class="panel">
+        <h2 class="section-title">Choose your lesson</h2>
+        <p class="section-desc">Complete a lesson to unlock the next one.</p>
+        <div class="lesson-grid" id="lessonGrid"></div>
+    </div>
+
+    <div class="panel practice-panel">
+        <div class="practice-top">
+            <div>
+                <div class="level-label" id="lessonLevel">LEVEL 01</div>
+                <h2 id="lessonTitle">Home Row</h2>
+            </div>
+            <div class="font-label" id="lessonFont">FONT: JETBRAINS MONO</div>
+        </div>
+
+        <div class="progress-track">
+            <div class="progress-fill" id="lessonProgress"></div>
+        </div>
+
+        <div class="typing-display" id="lessonDisplay"></div>
+        <input class="typing-input" id="lessonInput" autocomplete="off" autocapitalize="off" spellcheck="false">
+
+        <p class="practice-hint">
+            Click the text area and start typing.
+            <span>Correct letters glow green.</span>
+        </p>
+
+        <div class="stats-row">
+            <div class="stat-box">
+                <div class="stat-value" id="lessonWpm">0</div>
+                <div class="stat-label">WPM</div>
+            </div>
+            <div class="stat-box">
+                <div class="stat-value" id="lessonAccuracy">100%</div>
+                <div class="stat-label">ACCURACY</div>
+            </div>
+            <div class="stat-box">
+                <div class="stat-value" id="lessonProgressStat">0%</div>
+                <div class="stat-label">PROGRESS</div>
+            </div>
+        </div>
+
+        <div class="completion" id="lessonCompletion">
+            <h2>LEVEL COMPLETE ✓</h2>
+            <p id="completionMessage">Excellent work!</p>
+        </div>
+    </div>
+</section>
+
+<!-- SPEED TEST -->
+<section class="page" id="test">
+    <div class="hero">
+        <div class="eyebrow">[ PERFORMANCE MODE ]</div>
+        <h1>Speed <span class="gradient">Test.</span></h1>
+        <p class="subtitle">How fast can your fingers move?</p>
+    </div>
+
+    <div class="panel">
+        <h2 class="section-title">Choose your time</h2>
+
+        <div class="test-options">
+            <button class="option-btn active" data-time="30">30 SEC</button>
+            <button class="option-btn" data-time="60">60 SEC</button>
+            <button class="option-btn" data-time="120">120 SEC</button>
+        </div>
+
+        <div class="stats-row">
+            <div class="stat-box">
+                <div class="stat-value" id="testWpm">0</div>
+                <div class="stat-label">WPM</div>
+            </div>
+            <div class="stat-box">
+                <div class="stat-value" id="testAccuracy">100%</div>
+                <div class="stat-label">ACCURACY</div>
+            </div>
+            <div class="stat-box">
+                <div class="stat-value" id="testTimer">30</div>
+                <div class="stat-label">SECONDS LEFT</div>
+            </div>
+        </div>
+
+        <div class="typing-display test-text" id="testDisplay" style="margin-top:25px"></div>
+        <input class="typing-input" id="testInput" autocomplete="off" autocapitalize="off" spellcheck="false">
+
+        <p class="practice-hint" id="testHint">
+            Click the text and start typing to begin your timer.
+        </p>
+
+        <div class="completion" id="testCompletion">
+            <h2>TEST COMPLETE ✓</h2>
+            <p id="testResult"></p>
+        </div>
+    </div>
+</section>
+
+<!-- PROGRESS -->
+<section class="page" id="progress">
+    <div class="hero">
+        <div class="eyebrow">[ YOUR RECORDS ]</div>
+        <h1>Your <span class="gradient">Progress.</span></h1>
+        <p class="subtitle">Every keystroke brings you closer to mastery.</p>
+    </div>
+
+    <div class="panel">
+        <h2 class="section-title">Personal Statistics</h2>
+        <div class="dashboard-grid">
+            <div class="dashboard-card">
+                <p>COMPLETED LESSONS</p>
+                <div class="big" id="progressLessons">0 / 8</div>
+            </div>
+            <div class="dashboard-card">
+                <p>BEST WPM</p>
+                <div class="big" id="progressWpm">0</div>
+            </div>
+            <div class="dashboard-card">
+                <p>BEST ACCURACY</p>
+                <div class="big" id="progressAccuracy">0%</div>
+            </div>
+        </div>
+        <button class="reset-btn" id="resetProgress">Reset Progress</button>
+    </div>
+</section>
+
+</main>
+
+<footer>
+    TYPE.EXE — INITIATE. PRACTICE. MASTER.
+</footer>
+
+<script>
+const lessons = [
+    {
+        title: "Home Row Basics",
+        description: "Meet the home row keys: A S D F J K L",
+        text: "asdf jkl; asdf jkl; fjdk sla;",
+        font: "'JetBrains Mono', monospace"
+    },
+    {
+        title: "Home Row Words",
+        description: "Create simple words using home row keys.",
+        text: "dad fad lad ask all fall flask",
+        font: "'Fira Code', monospace"
+    },
+    {
+        title: "Top Row Keys",
+        description: "Practice Q W E R T Y U I O P",
+        text: "qwer tyui op qwer tyui op",
+        font: "'Space Grotesk', sans-serif"
+    },
+    {
+        title: "Bottom Row Keys",
+        description: "Learn Z X C V B N M",
+        text: "zxcv bnm zxcv bnm mix box",
+        font: "'Orbitron', monospace"
+    },
+    {
+        title: "Simple Sentences",
+        description: "Start typing simple sentences.",
+        text: "The cat sat on the mat. I can type.",
+        font: "'JetBrains Mono', monospace"
+    },
+    {
+        title: "Numbers & Symbols",
+        description: "Practice numbers and common symbols.",
+        text: "12345 67890 ! @ # $ % ^ & *",
+        font: "'Fira Code', monospace"
+    },
+    {
+        title: "Coding Practice",
+        description: "Type your first lines of code.",
+        text: "let name = 'Type.exe'; console.log(name);",
+        font: "'Fira Code', monospace"
+    },
+    {
+        title: "Paragraph Master",
+        description: "Type a complete paragraph with confidence.",
+        text: "Typing is a skill that grows with practice. Keep your fingers relaxed, look at the screen, and focus on accuracy before speed.",
+        font: "'Space Grotesk', sans-serif"
+    }
+];
+
+const testTexts = [
+    "Practice makes progress. Every day is a new chance to learn something wonderful.",
+    "The quick brown fox jumps over the lazy dog. Typing is fun when you practice.",
+    "Small steps every day can lead to amazing results. Keep going and never give up.",
+    "Programming is the art of solving problems with logic, creativity, and patience."
+];
+
+let saved = JSON.parse(localStorage.getItem("typeExeProgress")) || {
+    completed: [],
+    bestWpm: 0,
+    bestAccuracy: 0
+};
+
+let currentLesson = 0;
+let lessonStart = null;
+let lessonFinished = false;
+
+let testDuration = 30;
+let testRemaining = 30;
+let testStarted = false;
+let testEnded = false;
+let testInterval = null;
+let testText = "";
+let testStartTime = null;
+
+const $ = id => document.getElementById(id);
+
+function saveProgress() {
+    localStorage.setItem("typeExeProgress", JSON.stringify(saved));
+    updateDashboard();
+}
+
+function updateDashboard() {
+    const completed = saved.completed.length;
+
+    $("homeLessons").textContent = `${completed} / ${lessons.length}`;
+    $("homeWpm").textContent = `${saved.bestWpm} WPM`;
+    $("homeAccuracy").textContent = `${saved.bestAccuracy}%`;
+
+    $("progressLessons").textContent = `${completed} / ${lessons.length}`;
+    $("progressWpm").textContent = saved.bestWpm;
+    $("progressAccuracy").textContent = `${saved.bestAccuracy}%`;
+}
+
+function navigate(page) {
+    document.querySelectorAll(".page").forEach(p => p.classList.remove("active"));
+    document.querySelectorAll(".nav-btn").forEach(b => b.classList.remove("active"));
+
+    $(page).classList.add("active");
+    document.querySelector(`[data-page="${page}"]`).classList.add("active");
+
+    if (page === "learn") {
+        renderLessons();
+        loadLesson(currentLesson);
+    }
+
+    if (page === "test") {
+        resetTest();
+    }
+
+    updateDashboard();
+}
+
+document.querySelectorAll(".nav-btn").forEach(button => {
+    button.addEventListener("click", () => navigate(button.dataset.page));
+});
+
+function renderLessons() {
+    const grid = $("lessonGrid");
+    grid.innerHTML = "";
+
+    lessons.forEach((lesson, index) => {
+        const unlocked = index === 0 || saved.completed.includes(index - 1);
+        const completed = saved.completed.includes(index);
+
+        const card = document.createElement("div");
+        card.className = "lesson-card";
+
+        if (index === currentLesson) card.classList.add("selected");
+        if (!unlocked) card.classList.add("locked");
+
+        card.innerHTML = `
+            <div class="lesson-number">LEVEL ${String(index + 1).padStart(2, "0")}</div>
+            <h3>${lesson.title}</h3>
+            <p>${lesson.description}</p>
+            <span class="lesson-status">
+                ${completed ? "✓ COMPLETED" : unlocked ? "▶ START LESSON" : "🔒 LOCKED"}
+            </span>
+        `;
+
+        if (unlocked) {
+            card.addEventListener("click", () => {
+                currentLesson = index;
+                renderLessons();
+                loadLesson(index);
+            });
+        }
+
+        grid.appendChild(card);
+    });
+}
+
+function loadLesson(index) {
+    lessonFinished = false;
+    lessonStart = null;
+
+    $("lessonInput").value = "";
+    $("lessonCompletion").classList.remove("show");
+
+    $("lessonLevel").textContent = `LEVEL ${String(index + 1).padStart(2, "0")}`;
+    $("lessonTitle").textContent = lessons[index].title;
+    $("lessonFont").textContent = "FONT: " + lessons[index].font.replace(/['"]/g, "").toUpperCase();
+
+    $("lessonDisplay").style.fontFamily = lessons[index].font;
+
+    updateLessonDisplay();
+    updateLessonStats();
+}
+
+function updateLessonDisplay() {
+    const target = lessons[currentLesson].text;
+    const typed = $("lessonInput").value;
+    const display = $("lessonDisplay");
+
+    display.innerHTML = "";
+
+    for (let i = 0; i < target.length; i++) {
+        const span = document.createElement("span");
+        span.textContent = target[i];
+
+        if (i < typed.length) {
+            span.className = typed[i] === target[i] ? "correct" : "incorrect";
+        } else if (i === typed.length) {
+            span.className = "current";
+        } else {
+            span.className = "pending";
+        }
+
+        display.appendChild(span);
+    }
+}
+
+function calculateAccuracy(target, typed) {
+    if (!typed.length) return 100;
+
+    let correct = 0;
+
+    for (let i = 0; i < typed.length; i++) {
+        if (typed[i] === target[i]) correct++;
+    }
+
+    return Math.round((correct / typed.length) * 100);
+}
+
+function calculateWpm(typed, start) {
+    if (!start) return 0;
+
+    const minutes = (Date.now() - start) / 60000;
+    if (minutes <= 0) return 0;
+
+    return Math.round((typed.length / 5) / minutes);
+}
+
+function updateLessonStats() {
+    const target = lessons[currentLesson].text;
+    const typed = $("lessonInput").value;
+
+    const progress = Math.min(100, Math.round((typed.length / target.length) * 100));
+    const accuracy = calculateAccuracy(target, typed);
+    const wpm = calculateWpm(typed, lessonStart);
+
+    $("lessonProgress").style.width = progress + "%";
+    $("lessonProgressStat").textContent = progress + "%";
+    $("lessonAccuracy").textContent = accuracy + "%";
+    $("lessonWpm").textContent = wpm;
+}
+
+$("lessonInput").addEventListener("input", () => {
+    if (lessonFinished) return;
+
+    const target = lessons[currentLesson].text;
+    const typed = $("lessonInput").value;
+
+    if (typed.length > 0 && !lessonStart) {
+        lessonStart = Date.now();
+    }
+
+    updateLessonDisplay();
+    updateLessonStats();
+
+    if (typed === target) {
+        finishLesson();
+    }
+});
+
+$("lessonDisplay").addEventListener("click", () => {
+    if (!lessonFinished) $("lessonInput").focus();
+});
+
+function finishLesson() {
+    lessonFinished = true;
+
+    const typed = $("lessonInput").value;
+    const accuracy = calculateAccuracy(lessons[currentLesson].text, typed);
+    const wpm = calculateWpm(typed, lessonStart);
+
+    if (!saved.completed.includes(currentLesson)) {
+        saved.completed.push(currentLesson);
+    }
+
+    saved.bestWpm = Math.max(saved.bestWpm, wpm);
+    saved.bestAccuracy = Math.max(saved.bestAccuracy, accuracy);
+
+    saveProgress();
+    renderLessons();
+
+    $("completionMessage").textContent =
+        `You completed ${lessons[currentLesson].title}! Your speed was ${wpm} WPM with ${accuracy}% accuracy.`;
+
+    $("lessonCompletion").classList.add("show");
+
+    if (currentLesson < lessons.length - 1) {
+        setTimeout(() => {
+            currentLesson++;
+            renderLessons();
+            loadLesson(currentLesson);
+        }, 1800);
+    } else {
+        $("completionMessage").textContent =
+            "You mastered every lesson! You're officially a Keyboard Wizard.";
+    }
+}
+
+/* SPEED TEST */
+
+function generateTestText() {
+    let text = "";
+
+    while (text.length < 350) {
+        const random = testTexts[Math.floor(Math.random() * testTexts.length)];
+        text += random + " ";
+    }
+
+    return text.trim();
+}
+
+function resetTest() {
+    clearInterval(testInterval);
+
+    testDuration = Number(document.querySelector(".option-btn.active").dataset.time);
+    testRemaining = testDuration;
+    testStarted = false;
+    testEnded = false;
+    testStartTime = null;
+    testText = generateTestText();
+
+    $("testInput").value = "";
+    $("testTimer").textContent = testRemaining;
+    $("testWpm").textContent = "0";
+    $("testAccuracy").textContent = "100%";
+    $("testHint").textContent = "Click the text and start typing to begin your timer.";
+    $("testCompletion").classList.remove("show");
+
+    renderTestDisplay();
+}
+
+document.querySelectorAll(".option-btn").forEach(button => {
+    button.addEventListener("click", () => {
+        document.querySelectorAll(".option-btn").forEach(b => b.classList.remove("active"));
+        button.classList.add("active");
+        resetTest();
+    });
+});
+
+function renderTestDisplay() {
+    const typed = $("testInput").value;
+    const display = $("testDisplay");
+
+    display.innerHTML = "";
+
+    for (let i = 0; i < testText.length; i++) {
+        const span = document.createElement("span");
+        span.textContent = testText[i];
+
+        if (i < typed.length) {
+            span.className = typed[i] === testText[i] ? "correct" : "incorrect";
+        } else if (i === typed.length) {
+            span.className = "current";
+        } else {
+            span.className = "pending";
+        }
+
+        display.appendChild(span);
+    }
+}
+
+$("testDisplay").addEventListener("click", () => {
+    if (!testEnded) $("testInput").focus();
+});
+
+$("testInput").addEventListener("input", () => {
+    if (testEnded) return;
+
+    const typed = $("testInput").value;
+
+    if (!testStarted && typed.length > 0) {
+        startTest();
+    }
+
+    renderTestDisplay();
+    updateTestStats();
+
+    if (typed.length >= testText.length) {
+        finishTest();
+    }
+});
+
+function startTest() {
+    testStarted = true;
+    testStartTime = Date.now();
+
+    $("testHint").textContent = "Keep typing. Your timer is running!";
+
+    testInterval = setInterval(() => {
+        testRemaining--;
+        $("testTimer").textContent = testRemaining;
+
+        if (testRemaining <= 0) {
+            finishTest();
+        }
+    }, 1000);
+}
+
+function updateTestStats() {
+    const typed = $("testInput").value;
+    const accuracy = calculateAccuracy(testText, typed);
+
+    const elapsedMinutes = Math.max((Date.now() - testStartTime) / 60000, 0.001);
+    const wpm = Math.round((typed.length / 5) / elapsedMinutes);
+
+    $("testWpm").textContent = wpm;
+    $("testAccuracy").textContent = accuracy + "%";
+}
+
+function finishTest() {
+    if (testEnded) return;
+
+    testEnded = true;
+    clearInterval(testInterval);
+
+    const typed = $("testInput").value;
+    const accuracy = calculateAccuracy(testText, typed);
+
+    const elapsedSeconds = Math.max((Date.now() - testStartTime) / 1000, 1);
+    const wpm = Math.round((typed.length / 5) / (elapsedSeconds / 60));
+
+    saved.bestWpm = Math.max(saved.bestWpm, wpm);
+    saved.bestAccuracy = Math.max(saved.bestAccuracy, accuracy);
+
+    saveProgress();
+
+    $("testCompletion").classList.add("show");
+    $("testResult").textContent =
+        `You typed at ${wpm} WPM with ${accuracy}% accuracy. Keep practicing to beat your record!`;
+
+    $("testHint").textContent = "Test finished. Choose a time to try again.";
+}
+
+/* RESET */
+
+$("resetProgress").addEventListener("click", () => {
+    const confirmReset = confirm("Are you sure you want to reset all your typing progress?");
+
+    if (confirmReset) {
+        saved = {
+            completed: [],
+            bestWpm: 0,
+            bestAccuracy: 0
+        };
+
+        saveProgress();
+        renderLessons();
+        loadLesson(0);
+    }
+});
+
+/* INITIALIZE */
+
+updateDashboard();
+renderLessons();
+loadLesson(0);
+resetTest();
+
+</script>
+</body>
+</html>
